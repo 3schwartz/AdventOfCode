@@ -20,7 +20,7 @@ fn find_distance(
             .ok_or(anyhow!("Lookup: {}", position))?;
 
         let distance = lengths
-            .get(&c)
+            .get(c)
             .ok_or(anyhow!("Distance {} for {}", c, position))?;
 
         total_distance += distance;
@@ -66,21 +66,6 @@ fn main() -> Result<()> {
     let part_1 = find_distance(&input_chars, &lookup)?;
 
     println!("Part 1: {}", part_1);
-
-    // let mut c_count = HashMap::new();
-    // for c in input.chars() {
-    //     c_count.entry(c).and_modify(|k| *k += 1).or_insert(1);
-    // }
-
-    // let mut total_distance_part_2 = (c_count.len() - 1) * 5 + 6;
-    // for c in seq {
-    //     if !c_count.contains_key(&c) {
-    //         continue;
-    //     }
-    //     total_distance_part_2 += (c_count.get(&c).unwrap() - 1) * 6;
-    // }
-
-    // println!("Part 2: {}", total_distance_part_2);
 
     let lookup_cmp: HashMap<char, u8> =
         HashMap::from([('r', 6), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)]);
