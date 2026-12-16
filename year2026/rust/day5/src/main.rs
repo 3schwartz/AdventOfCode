@@ -14,19 +14,19 @@ fn main() -> Result<()> {
 
     for first in &buttons {
         let mut first_value = 0;
-        first_value = push_button(first, first_value)?;
+        first_value = button(first, first_value)?;
         if !first_set.insert(first_value) {
             continue;
         }
 
         for second in &buttons {
-            let second_value = push_button(second, first_value)?;
+            let second_value = button(second, first_value)?;
             if !second_set.insert(second_value) {
                 continue;
             }
 
             for third in &buttons {
-                let third_value = push_button(third, second_value)?;
+                let third_value = button(third, second_value)?;
                 third_set.insert(third_value);
             }
         }
@@ -37,25 +37,32 @@ fn main() -> Result<()> {
         .flat_map(|s| s.iter().copied())
         .collect();
 
-    let sum = union.iter().fold(0, |s, v| s + v);
+    let sum: u128 = union.iter().sum();
 
     println!("Part 1: {}", sum);
 
     Ok(())
 }
 
-fn push_button(b: &str, value: u128) -> Result<u128> {
+// fn push_button(buttons: &Vec<&str>, value: u128) -> Result<()> {
+//     for b in buttons {
+//         let value_updated = button(b, value)?;
+//     }
+//     Ok(())
+// }
+
+fn button(b: &str, value: u128) -> Result<u128> {
     if b == "[bksp]" {
-        return Ok(value / 10);
+        Ok(value / 10)
     } else if b == "[oct]" {
         let updated = format!("{value:o}").parse::<u128>()?;
-        return Ok(updated);
+        Ok(updated)
     } else if &b[1..2] == "*" {
         let operator: u128 = b[2..b.len() - 1].parse()?;
-        return Ok(value * operator);
+        Ok(value * operator)
     } else if &b[1..2] == "/" {
         let operator: u128 = b[2..b.len() - 1].parse()?;
-        return Ok(value / operator);
+        Ok(value / operator)
     } else if b.contains("->") {
         let parts: Vec<&str> = b[1..b.len() - 1].split("->").collect();
         assert_eq!(parts.len(), 2);
@@ -66,9 +73,9 @@ fn push_button(b: &str, value: u128) -> Result<u128> {
         let value_str_replaced = value_str.replace(first, second);
 
         let value_updated = value_str_replaced.parse()?;
-        return Ok(value_updated);
+        Ok(value_updated)
     } else {
         let operator: u128 = b[1..b.len() - 1].parse()?;
-        return Ok(value * 10 + operator);
+        Ok(value * 10 + operator)
     }
 }
