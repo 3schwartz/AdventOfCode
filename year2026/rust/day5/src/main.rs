@@ -41,15 +41,40 @@ fn main() -> Result<()> {
 
     println!("Part 1: {}", sum);
 
+    let value = 0;
+    let mut visited = HashSet::new();
+    push_button(&buttons, value, &mut visited)?;
+
+    let sum_part2: u128 = visited
+        .iter()
+        .map(|(_, v)| *v)
+        .collect::<HashSet<u128>>()
+        .iter()
+        .sum();
+
+    println!("Part 2: {}", sum_part2);
+
     Ok(())
 }
 
-// fn push_button(buttons: &Vec<&str>, value: u128) -> Result<()> {
-//     for b in buttons {
-//         let value_updated = button(b, value)?;
-//     }
-//     Ok(())
-// }
+fn push_button<'a>(
+    buttons: &[&'a str],
+    value: u128,
+    visited: &mut HashSet<(&'a str, u128)>,
+) -> Result<()> {
+    for b in buttons {
+        let value_updated = button(b, value)?;
+        if value_updated / 10000 != 0 {
+            continue;
+        }
+        if !visited.insert((*b, value_updated)) {
+            continue;
+        }
+
+        push_button(buttons, value_updated, visited)?;
+    }
+    Ok(())
+}
 
 fn button(b: &str, value: u128) -> Result<u128> {
     if b == "[bksp]" {
